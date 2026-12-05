@@ -623,8 +623,8 @@ window.addEventListener('keydown', (e) => {
 
             // Updated Rotation Logic
 if(manualRotateState.x!==0||manualRotateState.y!==0){const s=CONFIG.interaction.rotationSpeed*2.0;STATE.rotation.x+=manualRotateState.x*s*dt;STATE.rotation.y+=manualRotateState.y*s*dt;}
-            else if(STATE.hand.detected){const th=0.3,s=CONFIG.interaction.rotationSpeed*2.0;if(STATE.hand.x>th)STATE.rotation.y-=s*dt*2.0*(STATE.hand.x-th);else if(STATE.hand.x<-th)STATE.rotation.y-=s*dt*2.0*(STATE.hand.x+th);if(STATE.hand.y<-th)STATE.rotation.x+=s*dt*(-STATE.hand.y-th);else if(STATE.hand.y>th)STATE.rotation.x-=s*dt*(STATE.hand.y-th);}
-            else{if(STATE.mode==='TREE'){STATE.rotation.y+=0.3*dt;STATE.rotation.x+=(0-STATE.rotation.x)*2.0*dt;}else STATE.rotation.y+=0.1*dt;}
+            else if(STATE.hand.detected&&STATE.mode!=='FOCUS'){const th=0.3,s=CONFIG.interaction.rotationSpeed*2.0;if(STATE.hand.x>th)STATE.rotation.y-=s*dt*2.0*(STATE.hand.x-th);else if(STATE.hand.x<-th)STATE.rotation.y-=s*dt*2.0*(STATE.hand.x+th);if(STATE.mode==='SCATTER'){if(STATE.hand.y<-th)STATE.rotation.x+=s*dt*(-STATE.hand.y-th);else if(STATE.hand.y>th)STATE.rotation.x-=s*dt*(STATE.hand.y-th);}else STATE.rotation.x+=(0-STATE.rotation.x)*2.0*dt;}
+            else{if(STATE.mode==='TREE'){STATE.rotation.y+=0.3*dt;STATE.rotation.x+=(0-STATE.rotation.x)*2.0*dt;}else if(STATE.mode!=='FOCUS')STATE.rotation.y+=0.1*dt;}
             
             mainGroup.rotation.y=STATE.rotation.y;mainGroup.rotation.x=STATE.rotation.x;
             particleSystem.forEach(p=>p.update(dt,STATE.mode,STATE.focusTarget));
